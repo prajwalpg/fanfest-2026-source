@@ -1,0 +1,257 @@
+# 🚀 COMPLETE STEP-BY-STEP HOSTING & PUBLISHING GUIDE
+# FanFest 2026 — Full Stack Assignment
+
+This guide takes you from zero to a publicly hosted URL + Google Drive
+submission. Follow each step in order. Total time: ~15–20 minutes.
+
+================================================================
+PART A — PREPARE THE SOURCE CODE  (5 min)
+================================================================
+
+STEP 1. Download / locate your project folder
+----------------------------------------------
+You should have the complete project folder "fanfest-2026" (or whatever
+you named it) containing:
+  - src/           (all the React/Next.js source code)
+  - prisma/        (database schema)
+  - public/        (static files)
+  - package.json
+  - README.md
+  - Hosted_Link.txt
+  - + config files (.gitignore, next.config.ts, tsconfig.json, etc.)
+
+✅ If you have the zip file (fanfest-2026-source.zip), unzip it first:
+   - On Windows:   right-click → "Extract All..."
+   - On Mac:       double-click the .zip
+   - On Linux:     unzip fanfest-2026-source.zip
+
+
+STEP 2. (Optional but recommended) Test it locally
+---------------------------------------------------
+Open a terminal in the project folder and run:
+
+   npm install        # install dependencies (use 'bun install' if you have Bun)
+   cp .env.example .env      # Windows: copy .env.example .env
+   npm run db:push    # set up the local database
+   npm run dev        # start the dev server
+
+Open http://localhost:3000 in your browser.
+You should see the FanFest 2026 landing page. ✅
+Press Ctrl+C in the terminal when done.
+
+
+================================================================
+PART B — PUSH THE CODE TO GITHUB  (5 min)
+================================================================
+
+Vercel (and most hosts) deploy directly from GitHub, so push your code
+there first.
+
+STEP 3. Create a GitHub account (if you don't have one)
+--------------------------------------------------------
+Go to https://github.com/signup and create a free account.
+
+STEP 4. Create a new repository
+-------------------------------
+1. Go to https://github.com/new
+2. Repository name:  fanfest-2026
+3. Description:      FanFest 2026 — Full Stack Creator Event Landing Page
+4. Set to "Public"   (so Vercel can access it)
+5. Do NOT check "Add a README file" (we already have one)
+6. Click "Create repository"
+
+STEP 5. Push your code to GitHub
+--------------------------------
+GitHub shows you commands. The easiest way:
+
+OPTION A — Upload via browser (no Git needed):
+   1. On your new empty repo page, click "uploading an existing file"
+   2. Drag-and-drop ALL files from your project folder
+      ⚠️ IMPORTANT: Do NOT upload these folders/files:
+         - node_modules/   (huge, unnecessary — Vercel installs deps itself)
+         - .next/          (build cache)
+         - db/custom.db    (local database file)
+         - .env            (keep your secrets local)
+         - dev.log, server.log
+   3. Commit message: "Initial commit — FanFest 2026"
+   4. Click "Commit changes"
+
+OPTION B — Use Git CLI (if you have Git installed):
+   In a terminal, inside your project folder:
+   
+   git init
+   git add .
+   git commit -m "Initial commit — FanFest 2026"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/fanfest-2026.git
+   git push -u origin main
+
+   (Replace YOUR_USERNAME with your GitHub username.)
+
+✅ Your code is now on GitHub.
+
+
+================================================================
+PART C — DEPLOY TO VERCEL (FREE)  (5 min)
+================================================================
+
+Vercel is the company behind Next.js — it's the easiest host and has a
+generous free tier.
+
+STEP 6. Create a Vercel account
+-------------------------------
+1. Go to https://vercel.com/signup
+2. Click "Continue with GitHub" and authorize Vercel.
+
+STEP 7. Import your project
+---------------------------
+1. Go to https://vercel.com/new
+2. You'll see a list of your GitHub repos. Find "fanfest-2026".
+3. Click "Import" next to it.
+
+STEP 8. Configure the deployment
+--------------------------------
+On the "Configure Project" page:
+
+  - Framework Preset:    Next.js (auto-detected — leave it)
+  - Root Directory:      ./ (leave default)
+  - Build Command:       (leave default — uses package.json)
+  - Output Directory:    (leave default)
+  - Install Command:     (leave default)
+
+Now expand "Environment Variables" and add these two:
+
+   KEY            VALUE
+   ─────────────  ──────────────────────
+   DATABASE_URL   file:/tmp/fanfest.db
+
+   (The DATABASE_URL lets the app store form submissions. On Vercel this
+    data is ephemeral — fine for a demo. See README for persistent DB setup.)
+
+   Optional (only if you have one — enables the live AI chatbot):
+   ZAI_API_KEY    <paste-your-z-ai-api-key-here>
+
+   If you don't add ZAI_API_KEY, the chatbot still works — it uses smart
+   pre-written replies. So this is OPTIONAL.
+
+STEP 9. Deploy!
+---------------
+1. Click the big "Deploy" button.
+2. Wait ~1–2 minutes. You'll see a build log streaming.
+3. When it says "Congratulations", your app is LIVE! 🎉
+
+STEP 10. Copy your public URL
+-----------------------------
+Vercel gives you a URL like:
+   https://fanfest-2026-abc123.vercel.app
+
+Click "Visit" to open it. Verify:
+   ✅ The hero section shows "CREATE. CONNECT. DOMINATE."
+   ✅ The application form works (try submitting it)
+   ✅ The FestBot chat bubble (bottom-right) opens and replies
+   ✅ It looks good on mobile (resize your browser or use phone)
+
+COPY this URL — you'll need it next.
+
+
+================================================================
+PART D — UPDATE Hosted_Link.txt  (1 min)
+================================================================
+
+STEP 11. Put your URL in Hosted_Link.txt
+-----------------------------------------
+Open the file "Hosted_Link.txt" (in your project folder) in any text editor.
+
+Find this line:
+   >> https://<your-deployment>.vercel.app
+
+Replace it with your real URL, e.g.:
+   >> https://fanfest-2026-abc123.vercel.app
+
+Save the file.
+
+
+================================================================
+PART E — UPLOAD TO GOOGLE DRIVE & MAKE PUBLIC  (3 min)
+================================================================
+
+STEP 12. Create a Google Drive folder
+--------------------------------------
+1. Go to https://drive.google.com and sign in with any Google account.
+2. Click "New" (top-left) → "New folder".
+3. Name it:  FanFest 2026 - Full Stack Assignment
+4. Click "Create".
+
+STEP 13. Upload your files
+--------------------------
+Open the new folder, then upload:
+
+   OPTION A — Upload the whole project folder:
+   1. Click "New" → "Folder upload"
+   2. Select your project folder (the one with src/, package.json, etc.)
+   3. Make sure these 3 required items end up inside:
+        ✅ Complete source code (the src/ folder, prisma/, package.json, configs)
+        ✅ README.md
+        ✅ Hosted_Link.txt  (with your URL from Step 11)
+
+   OPTION B — Upload the zip file:
+   1. Click "New" → "File upload"
+   2. Select fanfest-2026-source.zip
+   3. ALSO upload README.md and Hosted_Link.txt separately
+      (so they're easy to find without unzipping)
+
+   ⚠️ Do NOT upload: node_modules/, .next/, db/custom.db, .env, *.log
+
+STEP 14. Make the folder PUBLICLY accessible
+---------------------------------------------
+1. Right-click the folder "FanFest 2026 - Full Stack Assignment".
+2. Click "Share" → then "Share".
+3. Under "General access", click the dropdown (probably says "Restricted").
+4. Change it to:  "Anyone with the link"
+5. Next to it, ensure the role is:  "Viewer"
+6. Click "Copy link" in the bottom-right.
+7. Click "Done".
+
+✅ You now have a public Google Drive folder link that looks like:
+   https://drive.google.com/drive/folders/1aBcDeFgHiJkLmNoPqRsTuVwXyZ
+
+
+================================================================
+PART F — SUBMIT  (30 sec)
+================================================================
+
+STEP 15. Submit the Google Drive folder link
+---------------------------------------------
+Submit ONLY the Google Drive folder link you copied in Step 14.
+
+That's it — you're done! 🎉🎉🎉
+
+================================================================
+QUICK TROUBLESHOOTING
+================================================================
+
+Q: The Vercel build failed. What now?
+A: Open the build log. The most common causes:
+   - Missing env var → add DATABASE_URL (Step 8)
+   - Prisma error → it's auto-handled by postinstall; ensure package.json
+     has "postinstall": "prisma generate || true"
+   Re-deploy after fixing (Vercel → your project → "Redeploy")
+
+Q: The form says "error" on Vercel but works locally.
+A: Make sure you set DATABASE_URL=file:/tmp/fanfest.db in Vercel env vars.
+   Also check the Vercel function logs (Project → Logs) for details.
+
+Q: The chatbot gives generic answers.
+A: That's the fallback mode (no ZAI_API_KEY set). It's expected and fine
+   for the assignment. To enable live AI: get a z-ai API key, add it as
+   ZAI_API_KEY env var in Vercel, and redeploy.
+
+Q: Can I use Netlify/Render instead of Vercel?
+A: Yes. Same idea: import from GitHub, add the DATABASE_URL env var,
+   deploy. The README has a note on alternative hosts.
+
+Q: Do I need to upload node_modules to Google Drive?
+A: NO. It's huge and unnecessary. Reviewers run `npm install` themselves.
+   The README explains this.
+
+================================================================

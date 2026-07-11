@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-bebas-neue);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-dark: var(--brand-dark);
+  --color-surface: var(--surface);
+  --color-surface-light: var(--surface-light);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* FanFest dark theme (default) */
+  --background: oklch(0.07 0.005 285);
+  --foreground: oklch(0.97 0.002 285);
+  --card: oklch(0.12 0.005 285);
+  --card-foreground: oklch(0.97 0.002 285);
+  --popover: oklch(0.1 0.005 285);
+  --popover-foreground: oklch(0.97 0.002 285);
+  --primary: oklch(0.65 0.24 27);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.16 0.005 285);
+  --secondary-foreground: oklch(0.97 0.002 285);
+  --muted: oklch(0.16 0.005 285);
+  --muted-foreground: oklch(0.65 0.01 285);
+  --accent: oklch(0.18 0.005 285);
+  --accent-foreground: oklch(0.97 0.002 285);
+  --destructive: oklch(0.65 0.24 27);
+  --border: oklch(0.22 0.005 285);
+  --input: oklch(0.16 0.005 285);
+  --ring: oklch(0.65 0.24 27);
+  --chart-1: oklch(0.65 0.24 27);
+  --chart-2: oklch(0.75 0.19 65);
+  --chart-3: oklch(0.6 0.12 184);
+  --chart-4: oklch(0.55 0.1 280);
+  --chart-5: oklch(0.7 0.18 145);
+  --sidebar: oklch(0.1 0.005 285);
+  --sidebar-foreground: oklch(0.97 0.002 285);
+  --sidebar-primary: oklch(0.65 0.24 27);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.16 0.005 285);
+  --sidebar-accent-foreground: oklch(0.97 0.002 285);
+  --sidebar-border: oklch(0.22 0.005 285);
+  --sidebar-ring: oklch(0.65 0.24 27);
+
+  /* Brand colors */
+  --brand: #ff3c3c;
+  --brand-foreground: #ffffff;
+  --brand-dark: #cc2a2a;
+  --surface: #18181b;
+  --surface-light: #1f1f23;
+}
+
+.dark {
+  --background: oklch(0.07 0.005 285);
+  --foreground: oklch(0.97 0.002 285);
+  --card: oklch(0.12 0.005 285);
+  --card-foreground: oklch(0.97 0.002 285);
+  --popover: oklch(0.1 0.005 285);
+  --popover-foreground: oklch(0.97 0.002 285);
+  --primary: oklch(0.65 0.24 27);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.16 0.005 285);
+  --secondary-foreground: oklch(0.97 0.002 285);
+  --muted: oklch(0.16 0.005 285);
+  --muted-foreground: oklch(0.65 0.01 285);
+  --accent: oklch(0.18 0.005 285);
+  --accent-foreground: oklch(0.97 0.002 285);
+  --destructive: oklch(0.65 0.24 27);
+  --border: oklch(0.22 0.005 285);
+  --input: oklch(0.16 0.005 285);
+  --ring: oklch(0.65 0.24 27);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01";
+  }
+  ::selection {
+    background-color: var(--brand);
+    color: #fff;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2e;
+  border-radius: 999px;
+  border: 2px solid #09090b;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}
+
+/* Utility classes */
+.font-display {
+  font-family: var(--font-bebas-neue);
+  letter-spacing: 0.02em;
+}
+
+.text-brand {
+  color: var(--brand);
+}
+
+.bg-brand {
+  background-color: var(--brand);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glow-brand {
+  box-shadow: 0 0 60px -10px rgba(255, 60, 60, 0.5);
+}
+
+.text-glow {
+  text-shadow: 0 0 40px rgba(255, 60, 60, 0.4);
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 60, 60, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(255, 60, 60, 0);
+  }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #ff3c3c 0%, #ff6b3c 50%, #ff9500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Radial spotlight */
+.radial-spotlight {
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(255, 60, 60, 0.15) 0%,
+    transparent 70%
+  );
+}

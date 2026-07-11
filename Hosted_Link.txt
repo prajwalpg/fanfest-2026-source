@@ -1,0 +1,55 @@
+============================================================
+  FANFEST 2026 — HOSTED APPLICATION LINK
+============================================================
+
+PROJECT: FanFest 2026 — Content Creators, Join Us
+TECH STACK: Next.js 16, TypeScript, Tailwind CSS 4, Prisma + SQLite,
+            z-ai-web-dev-sdk (AI Chatbot)
+
+------------------------------------------------------------
+PUBLIC HOSTED URL
+------------------------------------------------------------
+
+Deploy this app to any public host (Vercel recommended) and
+paste your URL below:
+
+>> https://<your-deployment>.vercel.app
+
+------------------------------------------------------------
+HOW TO DEPLOY (VERCEL — FREE, ~2 MINUTES)
+------------------------------------------------------------
+
+1. Go to https://vercel.com and sign in with GitHub.
+2. Click "Add New..." → "Project".
+3. Import your GitHub repository containing this source code.
+   (If you haven't pushed to GitHub yet, create a repo and
+    push all files first.)
+4. Configure the project:
+     - Framework Preset: Next.js
+     - Build Command:    next build  (auto-detected)
+     - Output:           .next  (auto-detected)
+5. Under "Environment Variables", add:
+     DATABASE_URL = file:./db/custom.db
+   (For a shared production DB, use a managed PostgreSQL/MySQL
+    connection string instead and update prisma/schema.prisma.)
+6. Click "Deploy".
+7. Wait ~1 minute. Vercel gives you a public URL like:
+     https://fan-fest-2026-xxxxx.vercel.app
+8. Paste that URL at the top of this file (replace the >> line).
+
+------------------------------------------------------------
+ALTERNATIVE HOSTS
+------------------------------------------------------------
+- Netlify:  https://app.netlify.com  (Next.js preset)
+- Render:   https://render.com        (Web Service → Next.js)
+- Railway:  https://railway.app       (deploy from GitHub)
+
+------------------------------------------------------------
+LOCAL RUN (FOR REVIEW)
+------------------------------------------------------------
+  bun install
+  bun run db:push
+  bun run dev
+  # opens at http://localhost:3000
+
+============================================================
