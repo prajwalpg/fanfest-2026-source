@@ -13,7 +13,7 @@ PUBLIC HOSTED URL
 Deploy this app to any public host (Vercel recommended) and
 paste your URL below:
 
->> https://<your-deployment>.vercel.app
+>> https://fanfest-2026-source.vercel.app/
 
 ------------------------------------------------------------
 HOW TO DEPLOY (VERCEL — FREE, ~2 MINUTES)
